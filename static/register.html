@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Student</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+    header { background: #333; color: #fff; padding: 10px; text-align: center; }
+    nav a { color: #fff; margin: 0 15px; text-decoration: none; }
+    .container { padding: 20px; }
+    .card { background: #fff; padding: 15px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, button { padding: 8px; margin: 5px 0; width: 100%; }
+    button { background: #333; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #555; }
+    #status { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FaceTend</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/evaluation">Evaluation</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>📝 Register Student</h2>
+      <img id="camera" src="/video-stream" width="640" height="480">
+      <label>Student ID</label>
+      <input type="text" id="student_id" required>
+      <label>Name</label>
+      <input type="text" id="name" required>
+      <button type="button" onclick="capture()">Capture Face</button>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script>
+   function capture() {
+      const student_id = document.getElementById('student_id').value;
+      const name = document.getElementById('name').value;
+      const statusDiv = document.getElementById('status');
+
+      statusDiv.textContent = "Capturing...";
+
+      fetch('/register-capture', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `student_id=${encodeURIComponent(student_id)}&name=${encodeURIComponent(name)}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        // We use data.message because that's what your Python code returns
+        statusDiv.textContent = data.message; 
+      })
+      .catch(err => {
+        statusDiv.textContent = "Error capturing face.";
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>

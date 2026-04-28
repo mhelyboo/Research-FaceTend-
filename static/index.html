@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FaceTend Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+    header { background: #333; color: #fff; padding: 10px; text-align: center; }
+    nav a { color: #fff; margin: 0 15px; text-decoration: none; }
+    .container { padding: 20px; }
+    .card { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .video-stream { width: 100%; max-height: 400px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FaceTend</h1>
+    <nav>
+      <a href="/register">Register</a>
+      <a href="/evaluation">Evaluation</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>📊 Stats</h2>
+      <p>Total Students: <span id="total_students">--</span></p>
+      <p>Present: <span id="present">--</span></p>
+      <p>Absent: <span id="absent">--</span></p>
+    </div>
+
+    <div class="card">
+      <h2>📷 Live Camera</h2>
+      <img src="/video-stream" class="video-stream" alt="Camera Stream" width="640" height="480">
+    </div>
+  </div>
+
+  <script>
+    function updateStats() {
+      fetch("/api/index-stats")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("total_students").innerText = data.total_students;
+          document.getElementById("present").innerText = data.present;
+          document.getElementById("absent").innerText = data.absent;
+        });
+    }
+
+    // Update every 5 seconds
+    setInterval(updateStats, 5000);
+    // Also run once immediately on load
+    updateStats();
+  </script>
+</body>
+</html>
